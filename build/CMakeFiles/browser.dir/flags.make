@@ -4,7 +4,7 @@
 # compile CXX with C:/MinGW/bin/c++.exe
 CXX_DEFINES = 
 
-CXX_INCLUDES = 
+CXX_INCLUDES = @CMakeFiles/browser.dir/includes_CXX.rsp
 
-CXX_FLAGS = 
+CXX_FLAGS = -O3 -DNDEBUG
 

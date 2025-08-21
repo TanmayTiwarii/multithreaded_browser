@@ -5,6 +5,7 @@
 #include <string>
 #include <map>
 #include <cstring>
+#include <gumbo.h>
 
 #ifdef _WIN32
     #include <winsock2.h>
@@ -63,6 +64,32 @@ HttpResponse parseHttpResponse(const std::string& raw_response) {
     return response;
 }
 
+// Recursive function to print H1 and links
+void search_for_nodes(const GumboNode* node) {
+    if (node->type != GUMBO_NODE_ELEMENT) return;
+
+    const GumboElement& elem = node->v.element;
+    if (elem.tag == GUMBO_TAG_H1) {
+        if (elem.children.length > 0) {
+            GumboNode* text_node = static_cast<GumboNode*>(elem.children.data[0]);
+            if (text_node->type == GUMBO_NODE_TEXT) {
+                std::cout << "Found <h1>: " << text_node->v.text.text << "\n";
+            }
+        }
+    }
+    if (elem.tag == GUMBO_TAG_A) {
+        GumboAttribute* href = gumbo_get_attribute(&elem.attributes, "href");
+        if (href) {
+            std::cout << "Found <a href>: " << href->value << "\n";
+        }
+    }
+
+    // Recurse into children
+    for (unsigned int i = 0; i < elem.children.length; ++i) {
+        search_for_nodes(static_cast<GumboNode*>(elem.children.data[i]));
+    }
+}
+
 int main() {
 #ifdef _WIN32
     // Initialize Winsock
@@ -78,7 +105,7 @@ int main() {
     hints.ai_family = AF_UNSPEC;     // IPv4 or IPv6
     hints.ai_socktype = SOCK_STREAM; // TCP socket
 
-    int status = getaddrinfo("example.com", "80", &hints, &addr_res);
+    int status = getaddrinfo("info.cern.ch", "80", &hints, &addr_res);
     if (status != 0) {
         std::cerr << "getaddrinfo: " << gai_strerror(status) << std::endl;
 #ifdef _WIN32
@@ -115,13 +142,8 @@ int main() {
         return 1;
     }
 
-
-    // Connect
-
-    freeaddrinfo(addr_res);
-
     // Send HTTP GET request
-    const char *request = "GET / HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n";
+    const char *request = "GET /hypertext/WWW/TheProject.html HTTP/1.1\r\nHost: info.cern.ch\r\nConnection: close\r\n\r\n";
     send(sock, request, strlen(request), 0);
 
     // Receive full response into string
@@ -144,7 +166,6 @@ int main() {
     // Parse HTTP response
     HttpResponse http_res = parseHttpResponse(raw_response);
 
-    // Print parsed details
     std::cout << "HTTP Version: " << http_res.http_version << "\n";
     std::cout << "Status Code: " << http_res.status_code << "\n";
     std::cout << "Status Message: " << http_res.status_message << "\n\n";
@@ -154,8 +175,12 @@ int main() {
         std::cout << "  " << kv.first << ": " << kv.second << "\n";
     }
 
-    std::cout << "\nBody (first 300 chars):\n"
-              << http_res.body.substr(0, 300) << "...\n";
+    // Use Gumbo to parse HTML body
+    GumboOutput* output = gumbo_parse(http_res.body.c_str());
+    std::cout << "\n--- Parsed HTML ---\n";
+    search_for_nodes(output->root);
+    gumbo_destroy_output(output);
+
 
     return 0;
 }

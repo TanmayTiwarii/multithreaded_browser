@@ -72,6 +72,7 @@ CMakeFiles/browser.dir/codegen:
 .PHONY : CMakeFiles/browser.dir/codegen
 
 CMakeFiles/browser.dir/src/main.cpp.obj: CMakeFiles/browser.dir/flags.make
+CMakeFiles/browser.dir/src/main.cpp.obj: CMakeFiles/browser.dir/includes_CXX.rsp
 CMakeFiles/browser.dir/src/main.cpp.obj: C:/Users/Tanmay/Desktop/VS\ Code/Projects/multithreaded_browser/src/main.cpp
 CMakeFiles/browser.dir/src/main.cpp.obj: CMakeFiles/browser.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Tanmay\Desktop\VS Code\Projects\multithreaded_browser\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/browser.dir/src/main.cpp.obj"
@@ -94,6 +95,7 @@ browser_EXTERNAL_OBJECTS =
 
 browser.exe: CMakeFiles/browser.dir/src/main.cpp.obj
 browser.exe: CMakeFiles/browser.dir/build.make
+browser.exe: C:/Users/Tanmay/Desktop/VS\ Code/Projects/multithreaded_browser/libs/libgumbo.dll.a
 browser.exe: CMakeFiles/browser.dir/linkLibs.rsp
 browser.exe: CMakeFiles/browser.dir/objects1.rsp
 browser.exe: CMakeFiles/browser.dir/link.txt
