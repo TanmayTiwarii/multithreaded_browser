@@ -41,66 +41,70 @@ This project was developed as a **learning journey (Day 1 → Day 10)** to under
 
 ## 🔧 Tech Stack
 
-Language: C++17
+- Language: C++17
 
-Build System: CMake
+- Build System: CMake
 
-Libraries:
+- Libraries:
 
-Winsock2 / POSIX sockets (Networking)
+- Winsock2 / POSIX sockets (Networking)
 
-Gumbo Parser
- (HTML parsing)
+- Gumbo Parser
+  (HTML parsing)
 
-Custom CSS parser (written from scratch)
+- Custom CSS parser (written from scratch)
 
-SDL2 (for rendering, optional)
+- SDL2 (for rendering, optional)
 
-🛠️ Build Instructions
+## 🛠️ Build Instructions
 1. Clone the repository
-git clone https://github.com/<your-username>/cpp-browser.git
-cd cpp-browser
-
-2. Install Gumbo Parser
+```bash   
+git clone https://github.com/TanmayTiwarii/multithreaded_browser.git
+cd multithreaded_browser
+```
+3. Install Gumbo Parser
+```
 git clone https://github.com/Sigil-Ebook/sigil-gumbo.git
 cd sigil-gumbo
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 cmake --build .
-
+```
 
 Copy the generated libgumbo.dll (Windows) or .so/.a (Linux/Mac) into your project’s libs/ directory.
 
-3. Build the project
+4. Build the project
+```
 mkdir build && cd build
 cmake ..
 cmake --build .
-
-4. Run
+```
+5. Run
+```
 ./browser.exe http://example.com
+```
+## 📅 Roadmap / Development Journey
 
-📅 Roadmap / Development Journey
+- Day 1–2: Networking (sockets, HTTP GET, raw response).
 
-Day 1–2: Networking (sockets, HTTP GET, raw response).
+- Day 3–4: HTTP response parsing (status, headers, body).
 
-Day 3–4: HTTP response parsing (status, headers, body).
+- Day 5–6: Integrated Gumbo parser → extracted DOM tree.
 
-Day 5–6: Integrated Gumbo parser → extracted DOM tree.
+- Day 7–8: Built basic CSS parser → applied text styling.
 
-Day 7–8: Built basic CSS parser → applied text styling.
+- Day 9: Created a simple rendering engine (box model).
 
-Day 9: Created a simple rendering engine (box model).
+- Day 10: Displayed parsed/styled content in a graphical window.
 
-Day 10: Displayed parsed/styled content in a graphical window.
+## 📖 Learning Outcomes
 
-📖 Learning Outcomes
+- Gained low-level understanding of browsers.
 
-Gained low-level understanding of browsers.
+- Implemented networking from scratch with sockets.
 
-Implemented networking from scratch with sockets.
+- Learned parsing strategies for structured data (HTTP, HTML, CSS).
 
-Learned parsing strategies for structured data (HTTP, HTML, CSS).
+- Built a basic rendering pipeline similar to real browsers.
 
-Built a basic rendering pipeline similar to real browsers.
-
-Experience using CMake and external libraries (Gumbo, SDL2).
+- Experience using CMake and external libraries (Gumbo, SDL2).
